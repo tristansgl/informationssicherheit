@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Security Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Password Security Analyzer</h1>
+            <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+                <span id="theme-icon">&#9790;</span>
+            </button>
+        </div>
+        <p class="subtitle">Analyze password strength with detailed scoring and suggestions</p>
+    </header>
+
+    <main>
+        <!-- Single Password Analysis -->
+        <section class="card" id="single-section">
+            <h2>Single Password Analysis</h2>
+            <div class="input-group">
+                <div class="password-input-wrapper">
+                    <input
+                        type="password"
+                        id="password-input"
+                        placeholder="Enter a password to analyze..."
+                        autocomplete="off"
+                        spellcheck="false"
+                    >
+                    <button id="toggle-visibility" title="Show/Hide password" aria-label="Toggle password visibility">
+                        <span id="eye-icon">&#128065;</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="result-area" class="result-area hidden">
+                <div class="score-display">
+                    <div class="score-bar-container">
+                        <div id="score-bar" class="score-bar"></div>
+                    </div>
+                    <div class="score-info">
+                        <span id="score-value" class="score-value">0</span>
+                        <span id="score-label" class="score-label">--</span>
+                    </div>
+                </div>
+
+                <div id="breakdown" class="breakdown">
+                    <h3>Score Breakdown</h3>
+                    <div class="breakdown-grid">
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Length</span>
+                            <span id="bd-length" class="breakdown-value">0</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Diversity</span>
+                            <span id="bd-diversity" class="breakdown-value">0</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Entropy</span>
+                            <span id="bd-entropy" class="breakdown-value">0</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Uniqueness</span>
+                            <span id="bd-uniqueness" class="breakdown-value">0</span>
+                        </div>
+                        <div class="breakdown-item penalty">
+                            <span class="breakdown-label">Penalties</span>
+                            <span id="bd-penalties" class="breakdown-value">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="penalty-details" class="penalty-details hidden">
+                    <h4>Penalty Details</h4>
+                    <ul id="penalty-list"></ul>
+                </div>
+
+                <div id="suggestions" class="suggestions hidden">
+                    <h4>Suggestions</h4>
+                    <ul id="suggestion-list"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bulk Password Analysis -->
+        <section class="card" id="bulk-section">
+            <h2>Bulk Password Analysis</h2>
+            <p class="help-text">Upload a .txt file with one password per line (max 10,000 passwords, 1 MB)</p>
+
+            <div class="upload-area" id="drop-zone">
+                <input type="file" id="file-input" accept=".txt" hidden>
+                <p>Drag &amp; drop a .txt file here or <button id="browse-btn" class="link-btn">browse</button></p>
+                <p id="file-name" class="file-name hidden"></p>
+            </div>
+
+            <div id="bulk-loading" class="loading hidden">
+                <div class="spinner"></div>
+                <span>Analyzing passwords...</span>
+            </div>
+
+            <div id="bulk-results" class="hidden">
+                <div class="summary-bar" id="summary-bar">
+                    <div class="summary-item">
+                        <span class="summary-label">Total</span>
+                        <span id="sum-total" class="summary-value">0</span>
+                    </div>
+                    <div class="summary-item weak">
+                        <span class="summary-label">Weak</span>
+                        <span id="sum-weak" class="summary-value">0</span>
+                    </div>
+                    <div class="summary-item medium">
+                        <span class="summary-label">Medium</span>
+                        <span id="sum-medium" class="summary-value">0</span>
+                    </div>
+                    <div class="summary-item strong">
+                        <span class="summary-label">Strong</span>
+                        <span id="sum-strong" class="summary-value">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Avg Score</span>
+                        <span id="sum-avg" class="summary-value">0</span>
+                    </div>
+                </div>
+
+                <div class="table-actions">
+                    <button id="export-csv" class="btn btn-secondary">Export CSV</button>
+                    <button id="toggle-bulk-passwords" class="btn btn-secondary">Show Passwords</button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="results-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Password</th>
+                                <th class="sortable" data-sort="score">Score</th>
+                                <th>Strength</th>
+                                <th>Suggestions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <div class="privacy-note">
+            <strong>Privacy:</strong> All passwords are analyzed in-memory and never stored or logged.
+            Processing happens entirely on your local machine.
+        </div>
+    </main>
+
+    <footer>
+        <p>Password Security Analyzer &mdash; Built for educational purposes</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
